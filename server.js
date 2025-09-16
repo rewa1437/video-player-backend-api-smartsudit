@@ -9,13 +9,13 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = 3050;
-const VIDEO_ROOT = path.resolve(__dirname, "data", "videos");
+const VIDEO_ROOT = path.resolve(__dirname, "videos");
 
 /**
  * GET /api/video/:id  -> อ่านไฟล์ data/videos/:id.mp4
  * ตัวอย่าง: /api/video/12345  => data/videos/12345.mp4
  */
-app.get("/api/video/:id", (req, res) => {
+app.get("/video/:id", (req, res) => {
   const { id } = req.params;
   const filePath = path.resolve(VIDEO_ROOT, `${id}.mp4`);
 
